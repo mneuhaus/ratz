@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = ["crates/ratz-core", "crates/ratz-cli", "crates/ratz-app"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-only"
+repository = "https://github.com/mneuhaus/ratz"
+homepage = "https://mneuhaus.github.io/ratz/"
+
+[workspace.dependencies]
+ratz-core = { path = "crates/ratz-core" }
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+chrono-tz = "0.10"
+dirs = "6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+toml = "0.8"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3

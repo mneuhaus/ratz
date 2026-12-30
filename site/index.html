@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratz · One night, three devices, one axis</title>
+  <meta name="description" content="Ratz is an open-source macOS app that reads a Löwenstein prisma SMART CPAP card, a Wellue O2Ring export and Withings sleep mat nights, and puts them on one real-time axis. Local files only, with a command line tool and an MCP server for agents.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Ratz">
+  <meta property="og:description" content="One night from a CPAP machine, an oximeter ring and a sleep mat on one real-time axis, written out in plain sentences.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mneuhaus.github.io/ratz/img/night-light.png">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="wrap bar">
+    <a class="brand" href="./" aria-label="Ratz home">
+      <img src="img/icon.png" width="28" height="28" alt="The Ratz app icon">
+      Ratz
+    </a>
+    <nav aria-label="Main">
+      <a href="#night">Night view</a>
+      <a href="#trend">Trend</a>
+      <a href="#reads">What it reads</a>
+      <a href="#agents">Agents</a>
+      <a href="#install">Install</a>
+      <a class="gh" href="https://github.com/mneuhaus/ratz">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero">
+      <h1>One night, three devices, one axis.</h1>
+      <p class="lede"><strong>Ratz is a macOS app that reads your own nights from a CPAP machine,
+        an oximeter ring and a sleep mat, puts them on one real-time axis, and writes out in plain
+        sentences what happened.</strong> It reads files, nothing else: no account, no upload, no
+        cloud.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/mneuhaus/ratz/releases/latest">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 17h12"/></svg>
+          Download for macOS
+        </a>
+        <a class="button" href="https://github.com/mneuhaus/ratz">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          Source on GitHub
+        </a>
+      </div>
+      <p class="meta">macOS 11 or later · Apple Silicon and Intel · GPL-3.0-only · ad-hoc signed,
+        not notarized · <a href="https://github.com/mneuhaus/ratz/releases/latest">all downloads</a></p>
+
+      <figure class="shot">
+        <picture>
+          <source srcset="img/night-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="img/night-light.png" width="2880" height="1800" alt="The Ratz night view. On the left the list of nights, each with its hours and events an hour. On the right the night in brief in six plain sentences, then six figures: mask on 6:02 h, 8.5 events an hour, 9.0 hPa pressure, 6 l/min leak, 96 % oxygen and 6 h 37 min of sleep, each with the fortnight before it underneath. Below them six lanes on one time axis from 22:30 to 04:31: sleep stages, the scored events with a bracket reading 38 of 51 over the densest hour, events an hour, pressure, leak and oxygen.">
+        </picture>
+      </figure>
+      <p class="caption">One night: the sentences first, the six figures next, the lanes under
+        them on one clock. The screenshots on this page come from the app's demo mode, so every
+        number in them is invented.</p>
+    </div>
+
+    <section id="why" class="wrap">
+      <span class="kicker">Why</span>
+      <h2>Three devices that never agree on the time.</h2>
+      <p class="intro">A CPAP machine keeps its own clock, which drifts and ignores daylight
+        saving. An oximeter ring exports a CSV from a phone app. A sleep mat's nights have to be
+        fetched from a cloud service and saved, one JSON file each. Each of them has its own app,
+        its own screen and its own idea of when the night was, so a drop in oxygen and the event
+        that may have caused it never end up next to each other.</p>
+      <div class="cols">
+        <div>
+          <h3>One clock</h3>
+          <p>Machine timestamps are read as the fixed UTC+1 the device actually uses and then
+            corrected by the measured per-night lag, so every lane shares real local time. Ring
+            and mat times are real time already and are taken as they are.</p>
+        </div>
+        <div>
+          <h3>One screen</h3>
+          <p>Sleep stages, scored events, events an hour, pressure, leak and oxygen are drawn
+            above one another on the same axis, from the whole night down to single breaths.</p>
+        </div>
+        <div>
+          <h3>Plain words first</h3>
+          <p>The window opens with the night written out in four to six sentences, so it says what
+            happened before anybody reads a curve. Nothing is called good or bad.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="night" class="wrap">
+      <span class="kicker">Night view</span>
+      <h2>The night in brief, then the figures, then the curves.</h2>
+      <p class="intro">Above the chart stand six figures: hours with the mask, events an hour,
+        pressure, leak, oxygen and the mat's sleep estimate. Each one carries a quiet third line
+        with the middle value of the fortnight before it, so a figure is read against your own
+        nights rather than against a threshold.</p>
+      <ul class="plain">
+        <li><strong>Six lanes are always there</strong> — sleep stages, the scored events, events
+          an hour, pressure, leak and oxygen. <em>More tracks</em> adds breathing, pulse or
+          movement, one at a time.</li>
+        <li><strong>Time without the mask is shaded</strong>, so a gap is not read as a flat
+          line.</li>
+        <li><strong>The pressure lane</strong> draws the pressure the machine regulated to, the
+          relief level it drops to while breathing out, and what was measured at the mask as a
+          pale band behind both, with the configured range as two hairlines.</li>
+        <li><strong>A crosshair</strong> follows the pointer, and the strip over the chart reads
+          every lane at that moment. Clicking an event mark names it with its start and
+          duration.</li>
+        <li><strong>Zoom</strong> with the wheel or trackpad from the whole night down to about
+          two minutes; drag or use the arrow keys to pan, double-click or press escape for the
+          whole night again.</li>
+        <li><strong>A night the card holds no curves for</strong> shows the few figures the
+          machine's own daily summary has, plus one sentence saying why there is nothing to draw,
+          instead of an empty chart.</li>
+      </ul>
+      <figure class="shot">
+        <img src="img/zoom-breaths.png" width="2880" height="1800" loading="lazy" alt="The same night zoomed in to three minutes, from 01:00 to 01:03. The breathing flow lane at the bottom draws single breaths as a clear waveform, one obstructive and one central event stand in the event lane as wide coloured blocks, and the stage, pressure, leak and oxygen lanes line up under the same minutes.">
+      </figure>
+      <p class="caption">Zoomed in far enough, the breathing lane swaps from the night's minute
+        volume to the flow waveform and single breaths become readable.</p>
+    </section>
+
+    <section id="trend" class="wrap">
+      <span class="kicker">Trend view</span>
+      <h2>Every night on one date axis.</h2>
+      <p class="intro">Events an hour as one dot a night, hollow where the card holds no curves,
+        with the middle value of each night and the thirteen before it as a line and a hairline at
+        five. Underneath, the hours with the mask, and small marks for the nights the ring and the
+        mat have something for. Every change of the machine's settings is a vertical marker with
+        its range. Pointing at a night reads it out; clicking one opens it.</p>
+      <figure class="shot">
+        <picture>
+          <source srcset="img/trend-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="img/trend-light.png" width="2880" height="1800" alt="The Ratz trend view, headed 60 nights over time: one dot per night for events an hour, hollow where the card holds no curves, a line through them for the middle value of each night and the thirteen before it, a hairline at five, and a vertical marker labelled 7.5 to 12.5 hPa where the machine's settings changed, after which the dots sit visibly lower. Under the chart the hours with the mask as bars, and below it the before-and-after comparison written out in three sentences.">
+        </picture>
+      </figure>
+      <p class="caption">Settings changes are markers, not footnotes: the history keeps going
+        where the raw files stop, because the settings are then read from the machine's own daily
+        statistics.</p>
+      <div class="note"><strong>Before and after.</strong> Pick one of those settings changes and
+        Ratz puts the comparison into words: the pooled events per hour on either side, over how
+        many nights, and the 95 % interval of the difference, said plainly as lower, higher,
+        within the spread, not clear, or not enough nights yet. In the window the comparison is
+        always tied to a settings change; two free date ranges are a job for
+        <code>ratz compare</code> on the command line.</div>
+    </section>
+
+    <section id="reads" class="wrap">
+      <span class="kicker">What it reads</span>
+      <h2>Three devices, three kinds of file.</h2>
+      <p class="intro">Ratz opens files that are already on the disk. It never writes to a source,
+        never contacts a device and never contacts a service.</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>Device</th><th>Files</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Löwenstein prisma SMART<br>CPAP machine</td>
+              <td>The SD card, or a copy of it: <code>config.pscfg</code>,
+                <code>statistic.psstat</code> and
+                <code>&lt;serial&gt;/&lt;YYYYMMDD&gt;/&lt;n&gt;/signal_&lt;id&gt;.wmedf</code>
+                with <code>event_&lt;id&gt;.xml</code></td>
+              <td>The folder named after the serial number is found, not configured. Nights with
+                no raw files fall back to the machine's own daily statistics.</td>
+            </tr>
+            <tr>
+              <td>Wellue O2Ring<br>oximeter</td>
+              <td>The CSV the ViHealth phone app exports, one row every four seconds</td>
+              <td>German or English column headers; columns are matched by keyword. Timestamps
+                are real local time.</td>
+            </tr>
+            <tr>
+              <td>Withings<br>Sleep Analyzer mat</td>
+              <td>A folder of JSON files, one night each: the <code>summary</code> the Withings
+                sleep API returns together with that night's <code>segments</code>, their stage
+                and their per-minute series</td>
+              <td>The files have to be on the disk already, saved by whatever fetches them; Ratz
+                never calls the API. Any JSON that is not a mat night is skipped. Mat stages are
+                the device's own estimate, not a scored sleep study.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Only these three.</strong> Ratz is a personal tool for one person's
+        own three devices. Other CPAP machines, rings and mats are not supported, and no
+        general-purpose import exists. For a reader that covers many machines, see
+        <a href="https://www.sleepfiles.com/OSCAR/">OSCAR</a>.</p>
+    </section>
+
+    <section id="agents" class="wrap">
+      <span class="kicker">Command line and agents</span>
+      <h2>Readable by a person, readable by an agent.</h2>
+      <p class="intro">The same engine as the window, on the command line. Add <code>--json</code>
+        to any command. <code>ratz mcp</code> serves the Model Context Protocol on stdio, read
+        only, with six tools: <code>list_nights</code>, <code>get_night</code>,
+        <code>get_timeline</code>, <code>get_events</code>, <code>compare_periods</code> and
+        <code>list_sources</code>. The server tells the agent reading it that the times are real
+        local time, what a night key means, that mat stages are estimates, and to report numbers
+        without drawing medical conclusions.</p>
+<pre class="term"><span class="c"># the end of the night list: C raw CPAP files, D device statistics, R ring, M mat</span>
+<span class="p">$</span> ratz nights | tail -6
+2001-02-08   7.00  5.00  raw      CDRM          600 s Interpolated
+2001-02-09   6.50  4.00  raw      CDRM          600 s Interpolated
+2001-02-10   7.50  6.00  device   -D--          600 s Interpolated
+
+60 nights. Sources: C raw CPAP files, D device statistics, R ring, M mat.
+The night key is the date of the evening the night starts.
+
+<span class="c"># the same sentences the window shows above the chart</span>
+<span class="p">$</span> ratz brief 2001-02-08 --english
+The mask ran for 7:00 h in two sessions, from 22:30 to 06:00.
+The machine counted 35 breathing events, 5.0 an hour, of which 3.0 an hour
+were obstructive and 2.0 central; the middle value of the 14 nights before was 6.0.
+They sat closest together between 02:00 and 03:00: 12 of 35.
+The pressure was regulated between 6.0 and 12.0 hPa and averaged 9.0 hPa.
+Oxygen sat at 95 % on average and reached down to 88 %; it was under 90 % for
+4 min, and 20 dips were counted.
+The mat estimates 6 h 20 min of sleep, 1 h 30 min of it REM and 1 h 00 min deep.
+
+<span class="c"># two periods of nights, pooled: twenty before a settings change and twenty after</span>
+<span class="p">$</span> ratz compare --before 2001-01-02..2001-01-21 --after 2001-01-22..2001-02-10
+Pooled AHI before 7.00 /h over 20 nights, after 5.00 /h over 20 nights.
+Change -2.00 /h, 95 % interval -3.00 to -1.00.
+Label: lower after the change
+
+<span class="c"># register the MCP server with Claude Code</span>
+<span class="p">$</span> claude mcp add --scope user ratz -- \
+    /Applications/Ratz.app/Contents/MacOS/ratz mcp</pre>
+      <p class="caption">Invented nights with round numbers, to show the shape of the output. The
+        other commands are <code>ratz night</code>, <code>ratz timeline</code>,
+        <code>ratz events</code>, <code>ratz trend</code> and <code>ratz sources</code>.</p>
+    </section>
+
+    <section id="privacy" class="wrap">
+      <span class="kicker">Privacy</span>
+      <h2>Your nights stay where they are.</h2>
+      <div class="cols">
+        <div>
+          <h3>Local files only</h3>
+          <p>Ratz opens the paths you name and reads them. There is no account and nothing to
+            sign in to, and nothing about your nights is uploaded anywhere.</p>
+        </div>
+        <div>
+          <h3>Read only</h3>
+          <p>No source file is ever written to. The one file Ratz writes is a small
+            <code>state.toml</code> next to its configuration, which remembers which extra tracks
+            are switched on. Nothing about any night goes into it.</p>
+        </div>
+        <div>
+          <h3>Nothing in the repository</h3>
+          <p>No path to anybody's data and no recording of anybody's sleep is in the source
+            tree. The tests run on fixtures built in code, and commit hooks refuse to let card
+            files, exports or configuration in.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="wrap">
+      <span class="kicker">Install</span>
+      <h2>Download, drag, open once.</h2>
+      <ol class="steps">
+        <li>Download the disk image from the
+          <a href="https://github.com/mneuhaus/ratz/releases/latest">latest release</a> and drag
+          <strong>Ratz</strong> to Applications.</li>
+        <li><strong>The first open.</strong> The build is ad-hoc signed but not notarized, so
+          macOS blocks it once. Double-click Ratz, then open <em>System Settings → Privacy &amp;
+          Security</em>, scroll to the message about Ratz and choose <em>Open Anyway</em>. On
+          older versions of macOS a right-click on the app → <em>Open</em> is enough.</li>
+        <li><strong>The command line tool is inside the app</strong>:
+          <code>/Applications/Ratz.app/Contents/MacOS/ratz</code>. The release also carries it on
+          its own as a tarball.</li>
+        <li><strong>From source</strong>, with a stable Rust toolchain and Xcode's command line
+          tools: <code>cargo run --release -p ratz-app</code>.</li>
+      </ol>
+    </section>
+
+    <section id="setup" class="wrap">
+      <span class="kicker">Setup</span>
+      <h2>One configuration file, three paths.</h2>
+      <p class="intro">No path to anyone's data lives in the app. Every source is named in
+        <code>~/Library/Application Support/Ratz/config.toml</code>, which you write yourself.
+        Every key is optional; a source that is not configured is reported as absent.</p>
+<pre class="conf"><span class="c"># ~/Library/Application Support/Ratz/config.toml</span>
+cpap_card = "~/cpap-card"                       <span class="c"># the folder holding config.pscfg</span>
+ring_csv  = ["~/ring-exports", "~/old-ring.csv"] <span class="c"># folders or single CSV files</span>
+mat_json  = "~/mat-nights"                      <span class="c"># one JSON per night</span></pre>
+      <ul class="plain">
+        <li><strong>The machine's clock</strong> is described in <code>clock.toml</code> next to
+          it: the time zone, the device's fixed offset, and one entry per measurement of how far
+          the clock runs behind. Between two measurements the lag is interpolated; every night
+          reports its own lag and whether it was measured, interpolated or extrapolated.</li>
+        <li><strong>No data yet?</strong> Start the app with <code>RATZ_DEMO=1</code> and it
+          generates sixty invented nights, which is what the screenshots on this page show.</li>
+        <li><strong>The interface</strong> follows the system appearance and the system language
+          (German or English) and can be overridden per start.</li>
+      </ul>
+    </section>
+
+    <section id="limits" class="wrap">
+      <span class="kicker">What it is not</span>
+      <h2>Ratz shows data. It does not interpret it.</h2>
+      <p class="intro">Ratz draws and describes what three devices recorded, and nothing more. It
+        gives no advice, makes no diagnosis, calls no figure good or bad, and <strong>is not a
+        medical device</strong>. The figures it shows are the machine's own scoring and two
+        consumer sensors' estimates, not a sleep study. Anything that matters belongs with the
+        people treating you.</p>
+    </section>
+
+    <section id="credits" class="wrap">
+      <span class="kicker">Credits and license</span>
+      <h2>Standing on OSCAR.</h2>
+      <p class="intro">The parts that understand the machine's files — the WMEDF signal parser,
+        the prisma event and settings blocks, the card layout, the oximetry calculations and the
+        before/after statistics — are <strong>ported from
+        <a href="https://www.sleepfiles.com/OSCAR/">OSCAR</a></strong> by <strong>The OSCAR
+        Team</strong>, which itself grew out of <strong>SleepyHead</strong> by <strong>Mark
+        Watkins</strong>. Every file carrying ported logic names the OSCAR file and the functions
+        it came from. Because of that, Ratz as a whole is under the <strong>GNU General Public
+        License, version 3 only</strong>.</p>
+      <p class="note"><strong>Independent.</strong> Ratz is a personal project, not affiliated
+        with Löwenstein Medical, Wellue or Withings, and not endorsed by The OSCAR Team.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Ratz · GNU General Public License, version 3 only · not affiliated with Löwenstein
+        Medical, Wellue or Withings</span>
+      <span><a href="https://github.com/mneuhaus/ratz">Source</a> ·
+        <a href="https://github.com/mneuhaus/ratz/releases">Releases</a> ·
+        <a href="https://github.com/mneuhaus/ratz/issues">Issues</a></span>
+    </div>
+  </footer>
+</body>
+</html>
